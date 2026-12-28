@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JOVEY World · Explore the island</title>
+<meta name="description" content="Step into a miniature 3D town, try five jobs with its residents and explore the windmill and greenhouses behind the Dutch Farming film.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="canonical" href="https://jovey.co/world/">
+<link rel="icon" href="/assets/logo.png">
+<meta property="og:title" content="JOVEY World · Explore the island">
+<meta property="og:description" content="Step into a miniature 3D town, try five jobs with its residents and explore the windmill and greenhouses behind the Dutch Farming film.">
+<meta property="og:url" content="https://jovey.co/world/">
+<meta property="og:site_name" content="JOVEY">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://jovey.co/world/town.jpg">
+<meta property="og:image:alt" content="Windmill, greenhouses and residents on JOVEY World’s island">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JOVEY World · Explore the island">
+<meta name="twitter:description" content="Step into a miniature 3D town, try five jobs with its residents and explore the windmill and greenhouses behind the Dutch Farming film.">
+<meta name="twitter:image" content="https://jovey.co/world/town.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://jovey.co/world/","name":"JOVEY World","description":"Step into a miniature 3D town, try five jobs with its residents and explore the windmill and greenhouses behind the Dutch Farming film.","inLanguage":"en","image":"https://jovey.co/world/town.jpg","isPartOf":{"@type":"WebSite","name":"JOVEY","url":"https://jovey.co/"}}</script>
+<link rel="stylesheet" href="/world/world.css?v=4ddffd8bce76">
+<script defer src="/world/three.min.js?v=6bfd33513546"></script>
+<script defer src="/world/world.js?v=c7f8d5d32f23"></script>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+<main>
+<div id="map" hidden>
+  <canvas id="town" tabindex="0" aria-label="Town map" aria-describedby="help"></canvas>
+  <nav id="pins" aria-label="Explore a district"></nav>
+</div>
+<header>
+  <h1 class="plate"><a href="/" class="brand-link" aria-label="JOVEY World · Back to JOVEY"><img alt="" width="40" height="40" src="/assets/logo.png"><span>JOVEY <em>World</em><small>← Back to JOVEY</small></span></a></h1>
+  <a href="#report" id="population" class="plate" aria-expanded="false" aria-controls="report"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 7v1"/></svg>Town guide</a>
+</header>
+<div id="notice" role="status"><img src="/world/town.jpg" alt="The Dutch Farming windmill and greenhouses across the island from three construction sites." width="1200" height="630">Explore the town by district</div>
+<section id="report" class="plate">
+  <small>JOVEY World</small>
+  <h2>Explore the island</h2>
+  <p>Tap the windmill to visit Dutch Farming. Choose a resident to try a job, from lifting water to baking bread.</p>
+  <p>Drag to orbit. Pinch or scroll to zoom. Pan with two fingers or Shift and drag. The house brings you back to the whole island.</p>
+  <p>The residents are fictional. Your job choice stays in this tab until you reset it or close the tab.</p>
+  <a href="/farm/">Films and articles ↗</a>
+</section>
+<section id="guide" class="plate" aria-label="District guide">
+  <button id="close" aria-label="Back to map" hidden>×</button>
+  <h2 id="guide-title">Places in town</h2>
+  <div id="entries"><article id="info-mill"><small>JOVEY Farm · Film</small><h2>Dutch Farming</h2><p>A mill drains the fields. Rows of glass roofs collect rain, and cooling recovers moisture from the air.</p><div class="links"><b lang="en">English</b><a href="https://jovey.co/farm/en/dutch-farming-from-lake-to-desert/">Article ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=_trKhByvhao">Film ↗</a></div><div class="links"><b lang="th">ไทย</b><a href="https://jovey.co/farm/th/dutch-farming-from-lake-to-desert/">Article ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=zIPrbAVeAYI">Film ↗</a></div></article><article id="info-zone2"><small>Under construction</small><h2>District 02</h2><p>This district will open when its film is released.</p></article><article id="info-zone3"><small>Under construction</small><h2>District 03</h2><p>This district will open when its film is released.</p></article><article id="info-zone4"><small>Under construction</small><h2>District 04</h2><p>This district will open when its film is released.</p></article></div>
+</section>
+<div id="controls" hidden>
+  <div class="dock plate">
+    <button id="places" aria-expanded="false" aria-controls="guide"><svg viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>Places</button>
+    <button id="pause" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button>
+    <button id="eco" aria-label="Low power" title="Low power" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 18C0 8 11 4 21 3c0 14-5 20-16 15ZM3 22l12-12"/></svg></button>
+  </div>
+  <p id="hint">Drag to orbit · Scroll to zoom · Shift + drag to pan</p>
+  <div class="zoom plate">
+    <button id="plus" aria-label="Zoom in">+</button>
+    <button id="home" aria-label="Town overview"><svg viewBox="0 0 24 24"><path d="M2 11l10-9 10 9m-17-2v12h5v-7h4v7h5V9"/></svg></button>
+    <button id="minus" aria-label="Zoom out">−</button>
+  </div>
+  <p id="help" class="sr">Use arrow keys to move, Shift and arrows to orbit, plus and minus to zoom, Home to reset. Choose Places for the text guide. On touchscreens use one finger to orbit and two to pan and zoom.</p>
+</div>
+<button class="plate" id="people" aria-haspopup="dialog" hidden><span class="portraits" aria-hidden="true"></span><span>Meet the residents</span></button>
+<dialog class="plate" id="gallery" aria-labelledby="res-title">
+ <button class="dismiss" aria-label="Close residents">×</button>
+ <small>JOVEY World · One town</small>
+ <h2 id="res-title">Meet the residents</h2>
+ <p>Choose someone to try a job. Switch roles anytime or use Reset to send them back to the street.</p>
+ <div class="filters">
+  <label>Age<select id="age"><option value="">All ages</option></select></label>
+  <label>Gender<select id="gender"><option value="">All</option><option>Female</option><option>Male</option></select></label>
+  <button id="clearFilters">Clear filters</button>
+ </div>
+ <div class="roll"><strong id="found" role="status"></strong><span>Fictional characters</span></div>
+ <div id="roster" aria-label="Fictional residents"></div>
+</dialog>
+<aside id="work" class="plate" hidden aria-labelledby="identity">
+ <button id="back" class="dismiss" aria-label="Back to town">×</button>
+ <div id="badge"><img alt=""><div><small>Fictional resident</small><h2 id="identity"></h2><p id="bio"></p></div></div>
+ <div id="choices" role="group" aria-label="Choose a job"></div>
+ <div id="result" role="status" aria-atomic="true">
+  <strong id="task"></strong>
+  <span id="action" class="sr"></span>
+  <p id="question"></p>
+ </div>
+ <div class="actions">
+   <button id="change">Change resident</button>
+   <button id="share" aria-haspopup="dialog">Ask a friend</button>
+   <button id="reset">Reset</button>
+ </div>
+</aside>
+<dialog id="invite" class="plate" aria-labelledby="invite-title">
+ <button class="dismiss" aria-label="Close share preview">×</button>
+ <small>JOVEY World · Text only</small>
+ <h2 id="invite-title">Ask a friend</h2>
+ <blockquote id="draft"></blockquote>
+ <p>Copy just the question. You choose where to share it.</p>
+ <button class="visit" id="copy">Copy question</button> <span id="copied" role="status"></span>
+</dialog>
+
+</main>
+<script id="districts" type="application/json">[{"slot":1,"title":"Dutch Farming","key":"mill","tag":"#207d99","x":-3.46,"z":-2.49,"scale":1.03,"angle":0.43,"camera":[0.52,0.66,1.58,6.95],"model":[-4.75,0.0,-2.22],"lot":[-3.18,-2.22,4.3571,2.4206]},{"slot":2,"title":"District 02","key":"zone2","locked":true,"x":3.1,"z":-2.22,"phase":"hold","tag":"#a87327","camera":[-0.42,0.75,0.64,6.34],"lot":[3.1,-2.22,4.2921,3.2764]},{"slot":3,"title":"District 03","key":"zone3","locked":true,"x":-3.22,"z":2.19,"phase":"hold","tag":"#a87327","camera":[0.36,0.75,0.64,6.34],"lot":[-3.22,2.19,4.8107,2.6288]},{"slot":4,"title":"District 04","key":"zone4","locked":true,"x":2.91,"z":2.32,"phase":"layout","tag":"#a87327","camera":[-0.42,0.75,0.64,6.34],"lot":[2.91,2.32,3.0096,2.9506]}]</script>
+<script id="jobs" type="application/json">{"engineer":{"name":"Engineer","headline":"Lift water over the bank","action":"The engineer turns a scoop wheel to lift water out of a low field.","question":"The water drops below the wheel. What would you build next?","prompt":"I tried the engineer’s job in JOVEY World. How would you lift water when the wheel can’t reach it?"},"farmer":{"name":"Farmer","headline":"Water the garden beds","action":"The farmer tips a watering can over the garden’s new seedlings.","question":"Where would you save rain for a dry day?","prompt":"I’m tending seedlings in JOVEY World. Where would you save rain for a dry day?"},"inventor":{"name":"Inventor","headline":"Test a sliding gate","action":"The inventor pulls a lever to raise a little sliding gate.","question":"What else could open the gate in the morning?","prompt":"I tried a lever for the gate in JOVEY World. How would you open the door at sunrise?"},"baker":{"name":"Baker","headline":"Knead the morning loaf","action":"The baker kneads dough for the morning market.","question":"What should the town bakery make next?","prompt":"I’m making bread in JOVEY World. What would you put on the bakery’s menu?"},"explorer":{"name":"Explorer","headline":"Mark the path to the mill","action":"The explorer lifts a two-way sign on the path next to the greenhouse.","question":"Where should the next footpath lead?","prompt":"I’m marking paths through JOVEY World. Which district would you connect next?"}}</script>
+</body>
+</html>

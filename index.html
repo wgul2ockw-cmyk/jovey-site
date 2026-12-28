@@ -484,7 +484,9 @@
   .brand-intro a, .brand-questions a { text-underline-offset:4px; }
   .brand-questions h3 { font-size:22px; margin:28px 0 12px; }
   .brand-questions p { font-size:17px; line-height:1.9; max-width:800px; }
-  @media(max-width:760px) { nav { flex-wrap:wrap; } nav .links { flex-wrap:wrap; justify-content:flex-end; row-gap:14px; } }
+  nav .links a[href="/world/"] { white-space:nowrap; }
+  @media(max-width:950px) { nav { flex-wrap:wrap; } nav .links { flex-wrap:wrap; justify-content:flex-end; row-gap:14px; } }
+  @media(max-width:600px) { nav .links { justify-content:center; width:100%; } }
 </style>
 <meta property="og:locale" content="th_TH">
 <meta property="og:image:alt" content="Jovey — ENNEAGAME, Attention Go และ MindSpend">
@@ -508,6 +510,7 @@
       <a class="plain" href="blog/">Blog</a>
       <a class="plain" href="/projects/">Projects</a>
       <a class="plain" href="/farm/">Farm</a>
+      <a class="plain" href="/world/">JOVEY World</a>
       <a class="pill small" href="https://mindspend.co/" target="_blank" rel="noopener">MindSpend <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
     </div>
   </nav>
