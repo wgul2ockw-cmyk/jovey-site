@@ -88,6 +88,18 @@ class Farm(unittest.TestCase):
         self.assertIn("02:23", doc)
         self.assertIn("Water &amp; wind", doc)
         self.assertIn('/test-film/#chapters', f.index([row], False))
+        self.assertEqual(doc.count('hidden data-video='), 3)
+        self.assertIn('aria-controls="short-2"', doc)
+        self.assertIn('id="short-2" hidden', doc)
+        self.assertNotIn('<iframe', doc)
+        thai = sample(locale="th", film="D"*11, shorts=[dict(a,id="E"*11)])
+        both = [row, thai]
+        for this, other in ((row,thai), (thai,row)):
+            html = f.article(this, both, False)
+            self.assertIn('href="'+f.route(other)+'#chapters"', html)
+            self.assertIn('hreflang="'+other["locale"]+'" href="'+f.route(other)+'"', html)
+            self.assertNotIn('data-video="'+other["film"]+'"', html)
+            self.assertNotIn('/shorts/'+other["shorts"][0]["id"], html)
         for change in (dict(section=1), dict(section=3), dict(start=-1), dict(start=0),
                        dict(start=True), dict(start='3" onclick="evil')):
             with self.assertRaises(ValueError):

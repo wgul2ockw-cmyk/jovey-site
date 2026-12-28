@@ -325,26 +325,44 @@ def chapter_time(short):
     return f"{minutes:02}:{seconds:02}"
 
 
-def reading_sheet(r, closing=""):
+PLAYER = {
+    "en": ("Watch here", "Close player"), "th": ("ดูในหน้านี้", "ปิดวิดีโอ"),
+    "es": ("Ver aquí", "Cerrar reproductor"), "hi": ("यहाँ देखें", "प्लेयर बंद करें"),
+    "ru": ("Смотреть здесь", "Закрыть плеер"), "zh-TW": ("在此觀看", "關閉播放器"),
+}
+
+
+def reading_sheet(r, closing="", group=()):
     lang = r["locale"]
     jump, watch_short, at = CHAPTERS[lang]
+    here, close = PLAYER[lang]
     linked = {s["section"]:s for s in r.get("shorts", []) if "section" in s}
     body = f'<div class="post-body"><div class="prose"><p class="lead">{plain(r["description"],320)}</p>'
     if linked:
-        body += f'<section id="chapters" class="chapter-list"><h2>{jump}</h2>'
+        body += f'<section id="chapters" class="chapter-list"><div class="chapter-heading"><h2>{jump}</h2>'
+        for alt in group:
+            other = alt["locale"]
+            if other != lang and any("section" in s for s in alt["shorts"]):
+                body += (f'<a class="chapter-alt" lang="{other}" hreflang="{other}" '
+                         f'href="{route(alt)}#chapters">{LANG[other][0]} →</a>')
+        body += '</div>'
         for i, short in sorted(linked.items()):
             body += (f'<a href="#part-{i}"><span>{chapter_time(short)}</span>'
                      f'{plain(r["blocks"][i-1]["heading"])}</a>')
         body += '</section>'
     for i, b in enumerate(r["blocks"], 1):
         refs = " ".join(f'<a href="{source_url(r["sources"][n-1]["url"])}" aria-label="{plain(r["sources"][n-1]["name"])}">[{n}]</a>' for n in b["cites"])
-        body += f'<section id="part-{i}"><h2>{plain(b["heading"])}</h2><p>{plain(b["body"],2200)} <sup>{refs}</sup></p>'
+        body += f'<section id="part-{i}"><h2 id="part-title-{i}">{plain(b["heading"])}</h2><p>{plain(b["body"],2200)} <sup>{refs}</sup></p>'
         if b["image"]:
             body += f'<figure>{picture(b["image"],True)}<figcaption>{plain(b["image"]["caption"],420)}</figcaption></figure>'
         if i in linked:
             short = linked[i]
-            body += (f'<div class="chapter-watch"><a class="short" href="https://www.youtube.com/shorts/{short["id"]}">'
+            body += (f'<div class="chapter-watch"><div class="short-card">'
+                     f'<a class="short" href="https://www.youtube.com/shorts/{short["id"]}">'
                      f'<b>{watch_short} ↗</b> {plain(short["title"])}</a>'
+                     f'<button class="pill small" hidden data-video="{short["id"]}" data-close="{close}" '
+                     f'aria-controls="short-{i}" aria-expanded="false" aria-describedby="part-title-{i}">▶ {here}</button>'
+                     f'<div class="short-screen" id="short-{i}" hidden></div></div>'
                      f'<a data-placement="chapter-{i}" href="https://www.youtube.com/watch?v={r["film"]}&amp;t={short["start"]}s">'
                      f'▶ {at} · {chapter_time(short)}</a><a href="#chapters">↑ {jump}</a></div>')
         body += '</section>'
@@ -386,13 +404,13 @@ def article(r, rows, preview):
     </header>
     <figure class="post-cover">
       <div class="screen">{picture(r['cover'])}
-        <button class="pill small" hidden data-video="{r['film']}">▶ &nbsp;{t[3]}</button>
+        <button class="pill small" hidden data-video="{r['film']}">▶ &nbsp;{PLAYER[lang][0]}</button>
       </div>
       <figcaption>{plain(r['cover']['caption'],420)}</figcaption>
     </figure>"""
     closing = (f'<div class="callout"><div class="callout__txt"><b>{plain(r["film_title"],320)}</b>'
                f'<span>JoVEY Farm</span></div>{watch(r,"closing")}</div>')
-    body += reading_sheet(r, closing)
+    body += reading_sheet(r, closing, group)
     unlinked = [s for s in r["shorts"] if "section" not in s]
     if unlinked:
         body += f'<section class="prose"><h2>{t[6]}</h2><ul>' + "".join(
