@@ -1,5 +1,199 @@
 [
   {
+    "locale": "en",
+    "slug": "dutch-farming-from-lake-to-desert",
+    "edition": "Dutch Farming · Full film",
+    "title": "Why drain a lake and then store rain underground?",
+    "description": "A windmill lifts water off a field. A greenhouse catches it on the roof. In Riyadh, growers even recover water that escapes through tomato leaves.",
+    "blocks": [
+      {
+        "heading": "What happens when the wheel runs dry?",
+        "body": "The lower the water in the Schermer got, the harder it was to lift the rest out. A scoop wheel could raise water roughly a metre. Lowering the whole wheel let its paddles reach the lake again, but now the water came out too low to clear the bank. The way up was a staircase. On one route, a low mill fed a canal and three more lifts carried the water up to the ring canal.",
+        "cites": [
+          1,
+          2
+        ],
+        "image": {
+          "key": "5858e377c0d3cd3b4e931bf8827b28fd",
+          "alt": "Wooden scoop wheel pushing water over a raised channel",
+          "caption": "Watch the bottom paddle. As the lake level falls, the wheel can turn without catching any water."
+        }
+      },
+      {
+        "heading": "A roof can make its own rain",
+        "body": "Put glass over the crop and rain lands outside. Water still gets in from below. Roots take it up, leaves release it as vapour, and cold glass turns that vapour back into drops. A gutter under the glass can intercept a drip, but the leaves keep adding moisture to the air.",
+        "cites": [
+          3,
+          4
+        ],
+        "image": null
+      },
+      {
+        "heading": "Can January rain water July tomatoes?",
+        "body": "In Westland, four tomato growers pooled spare roof water for storage underground. A full store did not guarantee a fresh supply. The surrounding groundwater was salty. Injected rainwater tended to rise above it. Drawing from higher up and pumping saltier water separately below helped protect the fresh portion. Some still mixed or escaped.",
+        "cites": [
+          5,
+          6,
+          7
+        ],
+        "image": {
+          "key": "1df41ae37532405a9c5e669f8badf2a4",
+          "alt": "Two screens at different depths below a glasshouse, with separate flow arrows",
+          "caption": "The upper intake draws fresher water. A deeper outlet intercepts saltier water. The drawing groups several well screens into two paths."
+        }
+      },
+      {
+        "heading": "The second pair of wells stores heat",
+        "body": "A different loop banks summer heat. Water carries warmth from the greenhouse into a warm well. In winter the flow reverses. A heat pump uses electricity to raise the temperature enough to warm the heating circuit. This water circuit is separate from the water going to the roots.",
+        "cites": [
+          8,
+          9
+        ],
+        "image": null
+      },
+      {
+        "heading": "Why run pipes in pairs?",
+        "body": "Look down the aisle. Two parallel heating pipes form a ready-made track. A harvest cart can follow the same route that delivers heat, carrying full crates back through a narrow row.",
+        "cites": [
+          10
+        ],
+        "image": null
+      },
+      {
+        "heading": "Catch the water after it leaves the plant",
+        "body": "In a closed greenhouse trial in Riyadh, collecting drainage missed the water that had already passed through the plants. Cooling humid air brought that water back as droplets. Across eight tomato crop runs, researchers estimated that condensation recovered an average of 82% of the water the crop transpired. For every ten litres released by the leaves, that works out to about 8.2 litres recovered. The system needed substantial electricity for cooling. The figure measures one part of the water cycle in that trial, so it cannot tell you how much water every greenhouse saves.",
+        "cites": [
+          11,
+          12
+        ],
+        "image": null
+      }
+    ],
+    "cover": {
+      "key": "26eb53901ec9ee58dc6734d7c142ffd5",
+      "alt": "Farmer holding a tomato above a windmill and greenhouse",
+      "caption": "Dutch Farming brings together separate cases in the Netherlands and Saudi Arabia."
+    },
+    "related": [],
+    "sources": [
+      {
+        "url": "https://www.museummolen.nl/museum-mill-en/water-management",
+        "scope": "Schermer scoop wheel, approximate lift per stage",
+        "as_of": "Checked 2026-12-20",
+        "name": "Schermer Museum Mill"
+      },
+      {
+        "url": "https://www.museummolen.nl/museum-mill/history-reclaimed-land-en",
+        "scope": "Four lifts on the historic drainage route",
+        "as_of": "Checked 2026-12-28",
+        "name": "Schermer Museum Mill · Reclaimed land history"
+      },
+      {
+        "url": "https://ipm.cahnr.uconn.edu/reduce-greenhouse-humidity/",
+        "scope": "How greenhouse humidity becomes condensation",
+        "as_of": "Checked 2026-12-28",
+        "name": "University of Connecticut · Reduce Greenhouse Humidity"
+      },
+      {
+        "url": "https://boalsystems.com/en/solutions/lumenex-venlo",
+        "scope": "Condensate gutter below glazing",
+        "as_of": "Checked 2026-12-23",
+        "name": "BOAL Systems"
+      },
+      {
+        "url": "https://www.kwrwater.nl/en/projecten/salinisation-and-fresh-water-westland/",
+        "scope": "Westland project involving four growers",
+        "as_of": "Checked 2026-12-22",
+        "name": "KWR Water Research Institute"
+      },
+      {
+        "url": "https://gripp.iwmi.org/natural-infrastructure/water-quality-2/asr-coastal-2/",
+        "scope": "Fresh and brackish water at different depths, figure 2",
+        "as_of": "Checked 2026-12-22",
+        "name": "IWMI and KWR"
+      },
+      {
+        "url": "https://hess.copernicus.org/articles/21/1173/2017/hess-21-1173-2017.pdf#page=6",
+        "scope": "2017 field study, salt intrusion during recovery",
+        "as_of": "Checked 2026-12-22",
+        "name": "Zuurbier and Stuyfzand, 2017"
+      },
+      {
+        "url": "https://www.wur.nl/en/about-wur/organisation-profile/sustainable-business-operations/aquifer-thermal-energy-storage",
+        "scope": "Operating principle of seasonal thermal storage",
+        "as_of": "Checked 2026-12-22",
+        "name": "Wageningen University & Research, Aquifer Thermal Energy Storage"
+      },
+      {
+        "url": "https://energysavingtrust.org.uk/advice/in-depth-guide-to-heat-pumps/",
+        "scope": "Heat pump cycle, general mechanism",
+        "as_of": "Checked 2026-12-22",
+        "name": "Energy Saving Trust, Heat pumps"
+      },
+      {
+        "url": "https://www.kerklaanhortimaterials.nl/en/product-type/heating-pipes",
+        "scope": "Equipment supplier, heating and transport",
+        "as_of": "Checked 2026-12-22",
+        "name": "Kerklaan Horti Materials"
+      },
+      {
+        "url": "https://edepot.wur.nl/574800#page=6",
+        "scope": "Riyadh tomato trials, section 3.2.4",
+        "as_of": "Checked 2026-12-23",
+        "name": "Tsafaras et al. (2022)"
+      },
+      {
+        "url": "https://edepot.wur.nl/574800#page=7",
+        "scope": "2022 trial electricity costs and limits",
+        "as_of": "Checked 2026-12-23",
+        "name": "Tsafaras et al. (2022)"
+      }
+    ],
+    "film": "_trKhByvhao",
+    "film_title": "How Dutch Farming Went from a Lake Bed to the Saudi Desert",
+    "released": "2026-12-26T23:00:35+00:00",
+    "published": "2026-12-28",
+    "updated": "2026-12-28",
+    "shorts": [
+      {
+        "section": 1,
+        "start": 0,
+        "title": "How Dutch windmills turned a lake into farmland",
+        "id": "3bC497CZz6o"
+      },
+      {
+        "section": 2,
+        "start": 143,
+        "title": "Why Dutch grape growers opened the windows in a rainstorm",
+        "id": "aeV1hM_-x-U"
+      },
+      {
+        "section": 3,
+        "start": 267,
+        "title": "How Dutch tomato growers saved January rain for July",
+        "id": "Lg7gSo26mh8"
+      },
+      {
+        "section": 4,
+        "start": 415,
+        "title": "How the Dutch Store Summer Heat for Winter Tomatoes",
+        "id": "S7dzvc6dTdg"
+      },
+      {
+        "section": 5,
+        "start": 542,
+        "title": "Why Dutch Tomato Carts Run on Heating Pipes",
+        "id": "2ApnboxpLhw"
+      },
+      {
+        "section": 6,
+        "start": 671,
+        "title": "How Do Dutch Greenhouses Stay Cool When It’s 40°C Outside?",
+        "id": "iGKmmxttoXA"
+      }
+    ]
+  },
+  {
     "locale": "th",
     "slug": "dutch-farming-from-lake-to-desert",
     "edition": "เกษตรดัตช์ · ภาพยนตร์ฉบับเต็ม",

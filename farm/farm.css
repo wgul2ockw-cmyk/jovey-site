@@ -58,7 +58,16 @@ main { overflow-wrap: anywhere; }
 .watch { max-width: 100%; text-align: center; justify-content: center; }
 .post-cover { max-width: 680px; margin-top: 0; }
 .screen { position: relative; }
-.screen iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 24px; }
+.screen iframe, .short-screen iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  min-height: 200px;
+  border: 0;
+  border-radius: 20px;
+}
+.short-screen iframe { width: min(100%, 330px, max(200px, 43vh)); aspect-ratio: 9/16; margin: 0 auto; }
+button[data-video] { border: 0; cursor: pointer; }
 .screen button { position: absolute; left: 15px; bottom: 15px; }
 .prose figure { margin-top: 20px; }
 .prose figure img { display: block; width: 100%; border-radius: 20px; }
@@ -132,8 +141,10 @@ figcaption { margin: 14px auto 0; color: var(--muted); font-size: 14px; line-hei
   background: rgba(59,110,143,.055);
   border-radius: 20px;
 }
-.prose .chapter-list h2 { font-size: 19px; margin: 0 0 10px; }
-.chapter-list a {
+.chapter-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 0 0 10px; }
+.prose .chapter-list h2 { font-size: 19px; margin: 0 auto 0 0; }
+.chapter-alt { font-weight: 600; font-size: 15px; }
+.chapter-list > a {
   display: flex;
   align-items: baseline;
   gap: 14px;
@@ -142,7 +153,13 @@ figcaption { margin: 14px auto 0; color: var(--muted); font-size: 14px; line-hei
   line-height: 1.55;
 }
 .chapter-list a:last-child { padding-bottom: 0; }
-.chapter-list span { font: 700 14px 'Quicksand',sans-serif; color: var(--ink); }
+.chapter-list span {
+  flex: 0 0 40px;
+  white-space: nowrap;
+  font: 700 14px 'Quicksand',sans-serif;
+  color: var(--ink);
+}
+.prose figure + .chapter-watch { margin-top: 18px; }
 .chapter-watch {
   display: flex;
   justify-content: space-between;
@@ -153,15 +170,23 @@ figcaption { margin: 14px auto 0; color: var(--muted); font-size: 14px; line-hei
   font-weight: 500;
   line-height: 1.55;
 }
-.chapter-watch .short {
+.short-card {
   flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
   background: rgba(59,110,143,.065);
   border-radius: 16px;
   padding: 16px 18px;
+}
+.short-screen { flex: 1 0 100%; }
+.chapter-watch .short {
+  flex: 1 1 255px;
   text-decoration: none;
   color: var(--ink);
   font-size: 16px;
 }
 .chapter-watch .short b { display: block; font-size: 14px; color: var(--blue); margin-bottom: 4px; }
-.chapter-watch .short:hover { background: rgba(59,110,143,.12); }
-.chapter-watch a:last-child { color: var(--muted); }
+.chapter-watch .short:hover { text-decoration: underline; }
+.chapter-watch > a:last-child { color: var(--muted); }
