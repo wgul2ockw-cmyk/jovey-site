@@ -173,6 +173,14 @@ def languages(group, current=None):
     return '<span class="chips languages" role="group" aria-label="Languages">' + "".join(links) + '</span>'
 
 
+def farm_asset(ext, preview=False):
+    path = f"/farm/farm.{ext}"
+    if preview:
+        return path
+    revision = hashlib.sha256((ROOT / path[1:]).read_bytes()).hexdigest()[:16]
+    return f"{path}?v={revision}"
+
+
 def shell(url, lang, title, desc, graph, content, image, preview, alternates=()):
     title, desc = plain(title, 320), plain(desc, 360)
     img = BASE + image
@@ -198,7 +206,7 @@ def shell(url, lang, title, desc, graph, content, image, preview, alternates=())
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{img}">
 {assets}
-<link rel="stylesheet" href="/farm/farm.css">
+<link rel="stylesheet" href="{farm_asset('css', preview)}">
 <script type="application/ld+json">{data}</script>
 </head>
 <body>
@@ -209,7 +217,7 @@ def shell(url, lang, title, desc, graph, content, image, preview, alternates=())
   {footer}
 </main>
 {scripts}
-<script src="/farm/farm.js"></script>
+<script src="{farm_asset('js', preview)}"></script>
 </body>
 </html>
 """
