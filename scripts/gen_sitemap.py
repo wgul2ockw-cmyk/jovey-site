@@ -75,6 +75,19 @@ def build():
     urls += discover("growth", "monthly", "0.8")
     urls += discover("blog", "monthly", "0.7")  # individual posts
     urls += discover("projects", "monthly", "0.8")
+    # The release catalog is the sole discovery list. Skip preview files even if present.
+    import json
+    from publish_farm_episode import catalog, route
+    farm = os.path.join(ROOT, "farm/catalog.json")
+    modified = {}
+    if os.path.isfile(farm):
+        with open(farm, encoding="utf-8") as stream:
+            records = catalog(json.load(stream))
+        urls.append(("/farm/", "weekly", "0.8", "farm/index.html"))
+        for record in records:
+            path = route(record)
+            modified[path] = record["updated"]
+            urls.append((path, "monthly", "0.7", path[1:] + "index.html"))
     # de-dupe keeping first (SECTIONS win over discovery, e.g. /blog/)
     seen, ordered = set(), []
     for u in urls:
@@ -97,7 +110,7 @@ def build():
         lines += [
             "  <url>",
             f"    <loc>{BASE}{path}</loc>",
-            f"    <lastmod>{git_date(rel)}</lastmod>",
+            f"    <lastmod>{modified.get(path) or git_date(rel)}</lastmod>",
             f"    <changefreq>{cf}</changefreq>",
             f"    <priority>{pri}</priority>",
             "  </url>",

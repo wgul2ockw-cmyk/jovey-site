@@ -40,6 +40,8 @@ def path_for(url):
     return ROOT / (path + 'index.html' if not path or path.endswith('/') else path)
 
 def check():
+    from publish_farm_episode import check_tree
+    check_tree()
     pages = {}
     for path in ROOT.rglob('index.html'):
         if any(part.startswith('.') for part in path.relative_to(ROOT).parts):

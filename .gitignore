@@ -4,3 +4,5 @@ assets/v-upload/
 
 # Local credentials: the downloadable kit contains placeholders only
 yeast-lab/setup/Yeast_Cloud/secrets.local.h
+
+__pycache__/
