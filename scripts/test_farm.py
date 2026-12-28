@@ -68,6 +68,10 @@ class Farm(unittest.TestCase):
             self.assertEqual(doc.count('<nav>'), 1)
             self.assertEqual(doc.count('<footer>'), 1)
             self.assertEqual(doc.count('<h1'), 1)
+            for ext in ("css", "js"):
+                self.assertIn(f.farm_asset(ext), doc)
+                self.assertRegex(f.farm_asset(ext), r"\?v=[0-9a-f]{16}$")
+                self.assertEqual(f.farm_asset(ext, True), f"/farm/farm.{ext}")
             self.assertIn('href="/farm/" aria-current=', doc)
             self.assertNotIn('class="chip preview"', doc)
         self.assertIn('/assets/read-progress.js', post)
