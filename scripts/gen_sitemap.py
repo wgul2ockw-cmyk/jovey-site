@@ -32,6 +32,7 @@ SECTIONS = [
     ("/about/", "monthly", "0.8", "about/index.html"),
     ("/blog/", "weekly", "0.9", "blog/index.html"),
     ("/map/", "weekly", "0.7", "map/index.html"),
+    ("/world/", "weekly", "0.8", "world/index.html"),
     ("/attention/", "monthly", "0.7", "attention/index.html"),
 ]
 
