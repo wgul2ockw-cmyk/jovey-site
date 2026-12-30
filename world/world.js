@@ -64,8 +64,9 @@ async function worldData(url){
      beard:gender===1&&age>1?pick(['none','none','beard','stache','goatee','none']):'none'});
  }
 
- const total=bands.length*2*3;
- const town=()=>Array.from({length:total},(_,i)=>design(i,(i*3+2)%bands.length,(i+Math.floor(i/14))%2));
+ const {version,total}=JSON.parse(document.getElementById('town-count').textContent);
+ if(version!==1||!Number.isSafeInteger(total)||total<0)throw Error('Town unavailable');
+ const town=()=>Array.from({length:Math.min(total,96)},(_,i)=>design(i,(i*3+2)%bands.length,(i+Math.floor(i/14))%2));
  return Object.freeze({bands,total,town});
 })();
 ;/* Town-scale doubles. Read the host's route and gait transforms after its tick.
@@ -645,6 +646,7 @@ function prepareResidents(){
  const $=id=>document.getElementById(id),read=id=>JSON.parse($(id).textContent);
  const P=JoveyParticipation,C=JoveyCast;
  const cast=C.town(),jobs=read('jobs');
+ if(!cast.length)return;
  const cache=null,art={faces:[],jobs:[]};
  let paint=null;
  const picture=(img,index,job)=>{
@@ -740,7 +742,7 @@ function prepareResidents(){
    observer?.disconnect();pending.clear();
    const age=$('age').value,gender=$('gender').value;
    const matches=cast.filter(v=>(!age||v.band===age)&&(!gender||v.gender===gender));
-   $('found').textContent=matches.length?matches.length+' of '+cast.length+' residents':'No match in town';
+   $('found').textContent=matches.length?matches.length+' of '+cast.length+(C.total>cast.length?' on the map':' residents'):'No match in town';
    $('roster').replaceChildren(...matches.map(v=>{
      const b=document.createElement('button'),label=document.createElement('span');
      b.dataset.index=v.index;
@@ -1533,7 +1535,9 @@ function buildCoast(T,scene,kit){
       moves.push(t=>{
         for(let j=0;j<n;j++){
           const i=k+j*outfits.length,dir=i%2?1:-1;
-          const theta=TAU*Math.floor(i/2)/(dir<0?Math.ceil(count/2):Math.floor(count/2))+dir*(t*.077+.061);
+          const pair=Math.floor(i/2);
+          const phase=pair<21?pair:pair<42?pair-21+.5:pair-42+.25;
+          const theta=TAU*phase/21+dir*(t*.077+.061);
           const [x,z]=route(theta,dir*.243),stride=sin(t*7.8+i);
           obj.scale.setScalar(.82);obj.position.set(x,.047+.019*Math.abs(stride),z);
           obj.rotation.y=Math.atan2(-7.45*sin(theta)*dir,5.55*cos(theta)*dir);
@@ -1812,7 +1816,7 @@ function buildCoast(T,scene,kit){
     performance.mark('town-base');
     canvas.dataset.sign=town.word;
     canvas.dataset.caps=town.heights.join(',');
-    canvas.dataset.total=String(town.count);
+    canvas.dataset.total=String(JoveyCast.total);
     canvas.dataset.locked=String(districts.filter(d=>d.locked).length);
     for(const d of districts){
       await new Promise(resolve=>requestAnimationFrame(resolve));
