@@ -1769,7 +1769,7 @@ function connectFarm(guide,report,peopleButton,plots){
         if(selected)continue;
         const leftRow=d.z<0;
         const off=mobile()&&height>width&&!east;
-        projected.set(off?Math.sign(d.x)*5.12:d.x,leftRow?4.5:0,leftRow?-5:6.22).project(camera);
+        projected.set(off?Math.sign(d.x)*5.12:d.x,leftRow?4.5:0,leftRow?-5:(height<=480&&width>height?2.65:6.22)).project(camera);
         if(d.east)projected.set(d.x,2.9,d.z-d.lot[3]/2).project(camera);
         const w=button.offsetWidth,h=button.offsetHeight;
         const px=(projected.x+1)*width*.5,py=(1-projected.y)*height*.5;
