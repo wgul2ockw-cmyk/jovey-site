@@ -516,3 +516,66 @@ h1 .brand-link:hover{background:transparent}
 #population{white-space:nowrap}
 #roster img[hidden],#choices img[hidden]{display:none!important}
 @media(max-width:365px){#population svg{display:none}}
+
+/* Dutch Farming · the replay shares the town and its resident chooser. */
+#town-actions{display:flex;align-items:stretch;justify-content:center;gap:10px;margin:14px auto}
+#town-actions #people{margin:0;position:static}
+.live #town-actions{position:fixed;margin:0;left:var(--pad);bottom:calc(var(--bottom) + 66px)}
+.live.working #town-actions,.live #people.quiet+#replay,.live #guide:not([hidden])~#town-actions,.live #report:not([hidden])~#town-actions{display:none}
+#replay,#mill-replay,#explore-water{color:#fffdf5;background:#105f53;border-color:#ccf2e6;border-bottom-color:#104a45}
+#replay{padding:0 16px 0 12px;gap:5px}
+#replay svg,#mill-replay svg{width:17px}
+#replay:hover,#mill-replay:hover,#explore-water:hover{background:#174e48}
+#mill-replay{width:100%;font-size:14px;margin-top:10px}
+#water-tour{margin-top:10px}
+.live #guide:not(.detail) #water-tour{display:none}
+.water-stops,.story-actions{display:flex;gap:6px}
+.water-stops button,.story-actions button{flex:1;font-size:14px;padding:6px;background:#e8f1e8;color:#175747;line-height:1.24}
+.water-stops button[aria-pressed=true]{background:#195d51;color:white}
+.water-note{margin-top:8px;line-height:1.36;font-size:15px}
+.water-note p{font-size:14px;margin-top:3px}
+.vote-status{display:flex;gap:8px;font-size:13px;align-items:center;margin-top:10px;color:#345464;background:#e9f0ef;padding:10px 12px;line-height:1.38;border-radius:14px}
+.vote-status svg{width:16px;height:16px}
+dialog#farm-story{max-width:780px;overflow:auto}
+#farm-story video{display:block;width:100%;aspect-ratio:16/9;max-height:54dvh;background:#123736;border-radius:16px;object-fit:contain}
+#story-caption,.movie-error{font-size:14px;margin:10px 0 14px;line-height:1.45}
+.movie-error{font-weight:700}
+.story-actions button{min-height:46px;font-size:15px}
+@media(max-width:740px){
+ .live #town-actions{bottom:calc(var(--bottom) + 56px)}
+ #town-actions{gap:6px;font-size:14px}
+ #replay{padding:0 12px 0 9px;font-size:14px}
+ .story-actions button{font-size:14px}
+}
+@media(max-width:480px){
+ #town-actions .long-action{display:none}
+ #town-actions #people{padding-right:10px;gap:6px}
+ .water-stops button{font-size:13px}
+}
+@media(max-width:370px){
+ #town-actions .portraits img:nth-child(n+2){display:none}
+ #town-actions #people,#town-actions #replay{font-size:13px}
+ .water-stops button{font-size:12px}
+}
+@media(max-height:480px){
+ #farm-story video{max-height:46dvh}
+ .live #town-actions{bottom:calc(var(--bottom) + 58px)}
+ #town-actions #people{font-size:13px}
+ #town-actions .portraits img:nth-child(n+2){display:none}
+ #town-actions .long-action{display:none}
+}
+@media(max-width:740px) and (min-height:481px){
+ .live #guide.detail:has(#info-mill:not([hidden])){max-height:min(51dvh,calc(100% - 152px));padding:12px 14px}
+ .detail #info-mill .links{margin-top:6px}
+}
+@media(max-height:700px){
+ .detail #info-mill small{display:none}
+ .detail #info-mill h2{margin-top:0;font-size:19px}
+ #water-tour,#mill-replay{margin-top:6px}
+ .water-note{margin-top:6px;font-size:14px}
+ .water-note p{font-size:13px;line-height:1.32}
+}
+@media(max-height:480px){
+ .live #guide,.live #guide.detail{bottom:calc(var(--bottom) + 60px);max-height:calc(100dvh - var(--bottom) - 146px);width:min(354px,52%);padding:12px 14px}
+ .water-stops button{font-size:13px}
+}

@@ -646,6 +646,7 @@ function prepareResidents(){
  const $=id=>document.getElementById(id),read=id=>JSON.parse($(id).textContent);
  const P=JoveyParticipation,C=JoveyCast;
  const cast=C.town(),jobs=read('jobs');
+ const slotKey='jovey.world.slot.v1';
  if(!cast.length)return;
  const cache=null,art={faces:[],jobs:[]};
  let paint=null;
@@ -686,6 +687,10 @@ function prepareResidents(){
  }
  function apply(choice){
    current=choice;
+   try{
+     if(!choice.role)storage?.removeItem(slotKey);
+     else storage?.setItem(slotKey,String(slot));
+   }catch{}
    const v=person(),job=jobs[choice.role];
    sceneAPI?.dress(choice,job?slot:null);
    if(!job){slot=null;delete work.dataset.slot;delete work.dataset.job;close();return}
@@ -771,7 +776,12 @@ function prepareResidents(){
    }
  };
  const controller=P.create({storage,onChange:choice=>{
-   if(choice.role&&slot===null)slot=[28,3,9,4,14][roleNo(choice.role)]%cast.length;
+   if(choice.role&&slot===null){
+     let saved=null;
+     try{saved=storage?.getItem(slotKey)}catch{}
+     slot=typeof saved==='string'&&/^[0-9]{1,2}$/.test(saved)&&Number(saved)<cast.length?
+       Number(saved):[28,3,9,4,14][roleNo(choice.role)]%cast.length;
+   }
    apply(choice);
  }});
  function guide(){
@@ -1585,6 +1595,107 @@ function buildCoast(T,scene,kit){
   return {add,models,targets,count,walkers,word,heights,extension,tick(t){for(const fn of moves)fn(t);for(const fn of workers)fn(t)}}
 }
 
+// The public Dutch release is the only district with a replay.
+// No film data or interaction is attached to construction sites.
+function connectFarm(guide,report,peopleButton,plots){
+  const farm=plots.find(d=>d.key==='mill'&&d.slot===1&&!d.locked);
+  const info=document.getElementById('info-mill');
+  if(!farm||!info)return;
+  const movie='/world/dutch-farming.mp4?v=7bd6e7cf4719';
+  const stops=[
+    {name:'Windmill',heading:'How do the fields stay dry?',
+     answer:'The windmill lifts water out of low fields and into a higher channel.',
+     x:-4.32,z:-2.06,camera:[.29,.54,1.41,5.35]},
+    {name:'Glass roofs',heading:'Where does the rain go?',
+     answer:'The sloped greenhouse roofs catch rain. Gutters collect it so growers can use it again.',
+     x:-2.32,z:-2.65,camera:[.78,.87,.78,4.82]},
+    {name:'Water tanks',heading:'Can water return from the air?',
+     answer:'Water condenses as greenhouse air cools. Growers can collect the droplets and reuse the water.',
+     x:-1.43,z:-1.6,camera:[.89,.50,.52,3.48]}
+  ];
+  const action=document.createElement('div');
+  action.id='town-actions';
+  peopleButton.before(action);action.append(peopleButton);
+  const playIcon='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></svg>';
+  action.insertAdjacentHTML('beforeend','<button class="plate" id="replay" aria-label="Replay the Dutch Farming build, 11 seconds" aria-haspopup="dialog">'+playIcon+'<span>Replay<span class="long-action"> the build</span></span></button>');
+  const detail=document.createElement('div');
+  detail.id='water-tour';
+  detail.innerHTML='<div class="water-stops" role="group" aria-label="Explore the farm in 3D"></div>'+
+    '<div class="water-note" aria-live="polite"><strong></strong><p></p></div>';
+  const play=document.createElement('button');
+  play.id='mill-replay';play.setAttribute('aria-haspopup','dialog');
+  play.innerHTML=playIcon+' Replay the build · 11 s';
+  info.querySelector('p').after(detail,play);
+  const lock='<span class="vote-status"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Town voting is locked until the next film is released.</span>';
+  report.insertAdjacentHTML('beforeend',lock);
+  const gallery=document.getElementById('gallery');
+  gallery.querySelector('p').textContent='Pick an existing character and try a job, or close this window to explore as a guest. Your choice stays in this tab. No account or subscription is needed.';
+  gallery.querySelector('p').insertAdjacentHTML('afterend',lock);
+  const player=document.createElement('dialog');
+  player.id='farm-story';player.className='plate';player.setAttribute('aria-labelledby','story-name');
+  player.innerHTML='<button class="dismiss" aria-label="Close replay">×</button>'+
+    '<small>Dutch Farming · 11 seconds</small><h2 id="story-name">A farm takes shape</h2>'+
+    '<video controls muted playsinline preload="none" aria-label="Silent time-lapse of the Dutch farm" aria-describedby="story-caption"></video>'+
+    '<p id="story-caption">The tower and four glasshouses rise. The sails unfold and start to turn as a truck arrives.</p>'+
+    '<p class="movie-error" role="status" hidden>The replay is unavailable. Explore the working farm in the town instead.</p>'+
+    '<div class="story-actions"><button id="explore-water">Explore the farm in 3D</button><button id="meet-cast">Choose a resident</button></div>';
+  document.body.append(player);
+  const film=player.querySelector('video'),error=player.querySelector('.movie-error');
+  const visit=player.querySelector('#explore-water'),meet=player.querySelector('#meet-cast');
+  const shortcut=document.getElementById('replay');
+  let focus=null,home=null,active=-1;
+  const buttons=stops.map((point,i)=>{
+    const button=document.createElement('button');
+    button.type='button';button.textContent=point.name;button.dataset.stop=String(i);
+    button.setAttribute('aria-pressed','false');
+    button.onclick=()=>choose(i===active?-1:i);
+    detail.firstChild.append(button);return button
+  });
+  function choose(i,move=true){
+    active=i;
+    const point=stops[i];
+    for(const [j,b] of buttons.entries())b.setAttribute('aria-pressed',String(j===i));
+    detail.lastChild.hidden=!point;info.querySelector('p').hidden=!!point;
+    detail.querySelector('strong').textContent=point?.heading||'';
+    detail.querySelector('p').textContent=point?.answer||'';
+    if(move&&focus)focus(point||farm);
+  }
+  choose(-1,false);
+  function start(){
+    if(player.open)return;
+    error.hidden=true;film.hidden=false;film.muted=true;
+    visit.textContent=focus?'Explore the farm in 3D':'Explore the farm guide';
+    meet.hidden=peopleButton.hidden;
+    player.showModal();player.scrollTop=0;
+    // No prefetch, playback or analytics until an explicit replay request.
+    if(!film.hasAttribute('src'))film.src=movie;
+    else film.currentTime=0;
+    film.play().catch(()=>{ /* native controls remain available */ });
+  }
+  film.onerror=()=>{film.hidden=true;error.hidden=false;film.removeAttribute('src')};
+  shortcut.onclick=play.onclick=start;
+  player.querySelector('.dismiss').onclick=()=>player.close();
+  player.addEventListener('close',()=>film.pause());
+  visit.onclick=()=>{
+    player.close();
+    if(focus)focus(stops[0],true);
+    choose(0);
+    buttons[0].focus({preventScroll:!!focus});
+    if(!focus)info.scrollIntoView({block:'center'});
+  };
+  meet.onclick=()=>{
+    player.close();home?.();
+    if(!peopleButton.hidden)peopleButton.click();
+  };
+  return {
+    modal:()=>player.open,
+    mount(go,reset){focus=go;home=reset},
+    clear(){choose(-1,false)},
+    view:d=>d===farm&&active>=0?stops[active]:d,
+    fallback(){focus=home=null;choose(-1,false);visit.textContent='Explore the farm guide'}
+  }
+}
+
 ;(async function(){
   'use strict';
   const $=id=>document.getElementById(id), canvas=$('town'),guide=$('guide'),report=$('report'),pins=$('pins');
@@ -1593,8 +1704,9 @@ function buildCoast(T,scene,kit){
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let paused=motion.matches,eco=mobile(),stopped=false,dirty=true,selected=null,origin=null;
   const people=globalThis.prepareResidents?.();
+  const farmGuide=connectFarm(guide,report,$('people'),districts);
   function fallback(message){
-    stopped=true;document.body.classList.remove('live');
+    farmGuide?.fallback();stopped=true;document.body.classList.remove('live');
     $('map').hidden=$('controls').hidden=$('close').hidden=true;
     $('notice').hidden=guide.hidden=report.hidden=$('guide-title').hidden=false;
     guide.classList.remove('detail');
@@ -1647,7 +1759,7 @@ function buildCoast(T,scene,kit){
       town.tick(t);
       people?.tick(t,camera);
       r.shadowMap.needsUpdate=true;r.render(scene,camera);
-      const boxes=[...document.querySelectorAll('h1,#population,.dock,.zoom')].map(el=>{
+      const boxes=[...document.querySelectorAll('h1,#population,.dock,.zoom,#town-actions')].map(el=>{
         const {left:l,right:r,top:u,bottom:b}=el.getBoundingClientRect();return {l,r,u,b}
       });
       for(const d of districts){
@@ -1673,7 +1785,7 @@ function buildCoast(T,scene,kit){
     }
     function loop(now){
       if(stopped)return;
-      if(!document.hidden&&!people?.modal()&&(dirty||!paused)&&now-prev>=(eco?54:31)){
+      if(!document.hidden&&!farmGuide?.modal()&&!people?.modal()&&(dirty||!paused)&&now-prev>=(eco?54:31)){
         const dt=Math.min(.12,(now-prev)/1000);prev=now;
         if(!paused)t+=dt;
         let moving=false;
@@ -1700,7 +1812,7 @@ function buildCoast(T,scene,kit){
         y:level-(bottomSheet?guide.offsetHeight*.5/unit/Math.cos(pitch):0),zoom:unit*span/width}
     }
     function show(d,trigger){
-      people?.close();toggleReport(false);people?.quiet(true);origin=trigger;
+      farmGuide?.clear();people?.close();toggleReport(false);people?.quiet(true);origin=trigger;
       selected=d;guide.hidden=false;guide.classList.toggle('detail',!!d);
       $('guide-title').hidden=!!d;
       $('places').setAttribute('aria-expanded','true');
@@ -1714,7 +1826,7 @@ function buildCoast(T,scene,kit){
       $('close').focus({preventScroll:true});dirty=true
     }
     function reset(returnFocus=false){
-      people?.close();guide.hidden=true;toggleReport(false);selected=null;
+      farmGuide?.clear();people?.close();guide.hidden=true;toggleReport(false);selected=null;
       $('places').setAttribute('aria-expanded','false');
       document.body.dataset.district='';
       end=base();dirty=true;
@@ -1747,6 +1859,10 @@ function buildCoast(T,scene,kit){
       const visit=document.createElement('button');visit.className='visit';visit.textContent='Visit '+d.title;
       visit.onclick=()=>show(d,$('places'));$('info-'+d.key).append(visit)
     }
+    farmGuide?.mount((point,open)=>{
+      if(open)show(districts.find(d=>d.key==='mill'),$('replay'));
+      guide.scrollTop=0;end=focusView(point);dirty=true;
+    },()=>reset());
     $('population').onclick=e=>{e.preventDefault();const open=report.hidden;if(open)reset();toggleReport(open)};
     $('home').onclick=()=>reset();
     $('close').onclick=()=>reset(true);
@@ -1757,7 +1873,7 @@ function buildCoast(T,scene,kit){
     $('eco').onclick=()=>{eco=!eco;$('eco').setAttribute('aria-pressed',String(eco));resize()};
     $('eco').setAttribute('aria-pressed',String(eco));updatePause();
     window.addEventListener('keydown',e=>{
-      if(people?.modal())return;
+      if(farmGuide?.modal()||people?.modal())return;
       if(people?.visible()){if(e.key==='Escape')people.close();return}
       if(stopped)return;
       if(e.key==='Escape'){
@@ -1809,7 +1925,7 @@ function buildCoast(T,scene,kit){
       }
       if(nearest)show(nearest,canvas)
     };
-    addEventListener('resize',()=>{resize();if(selected)end=focusView(selected);else if(east)reset()});
+    addEventListener('resize',()=>{resize();if(selected)end=focusView(farmGuide?.view(selected)||selected);else if(east)reset()});
     document.body.classList.add('live');
     $('close').hidden=$('map').hidden=$('controls').hidden=false;
     $('notice').hidden=true;reset();resize();render();
