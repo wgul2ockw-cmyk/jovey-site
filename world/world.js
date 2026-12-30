@@ -1638,6 +1638,7 @@ function connectFarm(guide,report,peopleButton,plots){
     '<video controls muted playsinline preload="none" aria-label="Silent time-lapse of the Dutch farm" aria-describedby="story-caption"></video>'+
     '<p id="story-caption">The tower and four glasshouses rise. The sails unfold and start to turn as a truck arrives.</p>'+
     '<p class="movie-error" role="status" hidden>The replay is unavailable. Explore the working farm in the town instead.</p>'+
+    '<div class="arrival-actions"><button id="play-build" hidden>Play build</button><button id="skip-build" hidden>Skip to town</button></div>'+
     '<div class="story-actions"><button id="explore-water">Explore the farm in 3D</button><button id="meet-cast">Choose a resident</button></div>';
   document.body.append(player);
   const film=player.querySelector('video'),error=player.querySelector('.movie-error');
@@ -1661,21 +1662,122 @@ function connectFarm(guide,report,peopleButton,plots){
     if(move&&focus)focus(point||farm);
   }
   choose(-1,false);
-  function start(){
+  // A milestone is specific to a released landmark. Population and code revisions never advance it.
+  const seenKey='jovey.world.seen.dutch-farming.v1';
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const actions=player.querySelector('.story-actions'),dismiss=player.querySelector('.dismiss');
+  const skip=player.querySelector('#skip-build'),begin=player.querySelector('#play-build');
+  const headline=player.querySelector('#story-name'),caption=player.querySelector('#story-caption');
+  let intro=false,ran=false,interacted=false,resume=false,timer=0,unlock=null;
+  const input=new AbortController();
+  for(const event of ['pointerdown','keydown','wheel']){
+    addEventListener(event,()=>{interacted=true;input.abort()},{capture:true,passive:true,signal:input.signal});
+  }
+  function seen(){
+    let readable=false;
+    for(const name of ['localStorage','sessionStorage']){
+      try{
+        const value=window[name].getItem(seenKey);readable=true;
+        if(value==='1')return true;
+      }catch{}
+    }
+    return !readable;
+  }
+  function remember(){
+    for(const name of ['localStorage','sessionStorage']){
+      try{window[name].setItem(seenKey,'1');break}catch{}
+    }
+    release();
+  }
+  function release(){
+    clearTimeout(timer);unlock?.();unlock=null;
+  }
+  function leave(skipped=false){
+    if(!intro)return;
+    if(skipped)remember();
+    film.pause();resume=false;intro=false;release();
+    player.close();
+    if(!film.readyState&&film.hasAttribute('src')){film.removeAttribute('src');film.load()}
+    shortcut.focus({preventScroll:true});
+  }
+  function failed(){
+    if(intro){leave();return}
+    film.hidden=true;error.hidden=false;film.removeAttribute('src');
+  }
+  function runFilm(){
+    if(intro)timer=setTimeout(()=>{if(intro&&!film.currentTime)leave()},9000);
+    film.play().catch(err=>{
+      if(!intro||!player.open||document.hidden)return;
+      if(err.name==='NotAllowedError'){
+        clearTimeout(timer);begin.hidden=false;
+      }else if(err.name!=='AbortError')leave();
+    });
+  }
+  function start(first=false){
     if(player.open)return;
+    intro=first;resume=false;
+    player.classList.toggle('first-build',first);
+    dismiss.hidden=actions.hidden=first;
+    skip.hidden=!first;begin.hidden=true;
+    headline.textContent=first?'Dutch Farming':'A farm takes shape';
+    player.querySelector('small').textContent=first?'New in JOVEY World · 11 seconds':'Dutch Farming · 11 seconds';
+    caption.textContent=first?'Watch the windmill and glasshouses rise. The town opens when the build finishes.':
+      'The tower and four glasshouses rise. The sails unfold and start to turn as a truck arrives.';
     error.hidden=true;film.hidden=false;film.muted=true;
     visit.textContent=focus?'Explore the farm in 3D':'Explore the farm guide';
     meet.hidden=peopleButton.hidden;
     player.showModal();player.scrollTop=0;
-    // No prefetch, playback or analytics until an explicit replay request.
-    if(!film.hasAttribute('src'))film.src=movie;
+    if(first)skip.focus({preventScroll:true});
+    if(!film.hasAttribute('src')||film.error)film.src=movie;
     else film.currentTime=0;
-    film.play().catch(()=>{ /* native controls remain available */ });
+    runFilm();
   }
-  film.onerror=()=>{film.hidden=true;error.hidden=false;film.removeAttribute('src')};
-  shortcut.onclick=play.onclick=start;
-  player.querySelector('.dismiss').onclick=()=>player.close();
-  player.addEventListener('close',()=>film.pause());
+  function eligible(){
+    return !interacted&&!document.hidden&&!reduced.matches&&!navigator.connection?.saveData&&
+      !document.querySelector('dialog[open]')&&!seen();
+  }
+  function arrive(){
+    if(ran)return;
+    if(document.hidden){
+      document.addEventListener('visibilitychange',arrive,{once:true});return;
+    }
+    ran=true;
+    if(!eligible()){input.abort();return}
+    function offer(){
+      input.abort();
+      if(!eligible())return;
+      // Hold across simultaneous loads only until playback, skip or failure.
+      return new Promise(resolve=>{
+        unlock=resolve;
+        try{start(true)}catch{leave();release()}
+      });
+    }
+    if(navigator.locks){
+      navigator.locks.request(seenKey,{ifAvailable:true},lock=>{
+        if(lock)return offer();
+        input.abort();
+      }).catch(()=>{if(!intro)offer()});
+    }else offer();
+  }
+  film.addEventListener('playing',()=>{
+    if(player.open&&!document.hidden){begin.hidden=true;remember()}
+  });
+  film.addEventListener('ended',()=>leave());
+  film.onerror=failed;
+  shortcut.onclick=play.onclick=()=>start();
+  skip.onclick=()=>leave(true);
+  begin.onclick=()=>{begin.hidden=true;runFilm()};
+  dismiss.onclick=()=>player.close();
+  player.addEventListener('cancel',e=>{if(intro){e.preventDefault();leave(true)}});
+  player.addEventListener('close',()=>{if(!player.open){film.pause();intro=false;release()}});
+  document.addEventListener('visibilitychange',()=>{
+    if(!intro)return;
+    if(document.hidden){
+      resume=!film.paused;film.pause();clearTimeout(timer);
+    }else if(resume){resume=false;runFilm()}
+  });
+  reduced.addEventListener('change',()=>{if(reduced.matches)leave()});
+  addEventListener('pagehide',()=>leave());
   visit.onclick=()=>{
     player.close();
     if(focus)focus(stops[0],true);
@@ -1688,7 +1790,7 @@ function connectFarm(guide,report,peopleButton,plots){
     if(!peopleButton.hidden)peopleButton.click();
   };
   return {
-    modal:()=>player.open,
+    arrive,modal:()=>player.open,
     mount(go,reset){focus=go;home=reset},
     clear(){choose(-1,false)},
     view:d=>d===farm&&active>=0?stops[active]:d,
@@ -1714,7 +1816,7 @@ function connectFarm(guide,report,peopleButton,plots){
     for(const a of articles){a.hidden=false;a.querySelector('.visit')?.remove()}
     $('population').setAttribute('aria-expanded','true');
     $('population').onclick=()=>report.scrollIntoView();
-    document.body.dataset.mode='guide';people?.guide()
+    document.body.dataset.mode='guide';people?.guide();farmGuide?.arrive()
   }
   try{
     const T=window.THREE;
@@ -1942,7 +2044,7 @@ function connectFarm(guide,report,peopleButton,plots){
       r.shadowMap.needsUpdate=true;render()
     }
     document.body.dataset.mode='ready';canvas.dataset.models=String(town.models.size);
-    performance.mark('town-ready');requestAnimationFrame(loop)
+    performance.mark('town-ready');requestAnimationFrame(loop);farmGuide?.arrive()
   }catch(error){
     console.error('Town initialization failed',error);
     fallback('The map could not load. Explore the districts below.')

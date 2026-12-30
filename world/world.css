@@ -594,3 +594,18 @@ dialog#farm-story{max-width:780px;overflow:auto}
  #pins button{padding:0 7px;gap:4px}
  .live #town-actions #people{max-width:19vw}
 }
+/* First visit to a newly released district. The full town remains available immediately. */
+#farm-story.first-build{max-width:860px}
+.arrival-actions{display:flex;justify-content:flex-end;gap:10px}
+#farm-story.first-build small,#farm-story.first-build h2{margin-right:0}
+#skip-build,#play-build{padding:8px 18px;font-size:15px;min-height:44px}
+#skip-build{background:#105f53;color:#fffdf5}
+#play-build{background:#e8f1e8;color:#175747}
+#skip-build:focus-visible{outline-color:#e0a338}
+@media(max-height:480px){
+ #farm-story.first-build{max-width:calc((90dvh - 78px)*16/9 + 44px);padding:10px 12px}
+ #farm-story.first-build small,#farm-story.first-build #story-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #farm-story.first-build h2{margin:0 0 10px 6px;font-size:18px;position:absolute;bottom:12px}
+ #farm-story.first-build video{max-height:calc(90dvh - 80px);margin-bottom:8px}
+ #farm-story.first-build:has(#play-build:not([hidden])) h2{clip-path:inset(50%)}
+}
